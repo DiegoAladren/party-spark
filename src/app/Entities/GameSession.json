@@ -1,0 +1,45 @@
+{
+    "name": "GameSession",
+    "type": "object",
+    "properties": {
+      "game_type": {
+        "type": "string",
+        "enum": [
+          "never_have_i_ever",
+          "whos_most_likely",
+          "two_truths_lie",
+          "get_to_know"
+        ],
+        "description": "Type of game being played"
+      },
+      "players": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of player names"
+      },
+      "current_round": {
+        "type": "number",
+        "default": 0,
+        "description": "Current round number"
+      },
+      "language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "es"
+        ],
+        "default": "en",
+        "description": "Game language"
+      },
+      "game_data": {
+        "type": "object",
+        "description": "Game-specific data and state"
+      }
+    },
+    "required": [
+      "game_type",
+      "players"
+    ]
+  }
